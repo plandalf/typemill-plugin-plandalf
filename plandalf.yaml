@@ -1,0 +1,31 @@
+name: Plandalf
+version: 1.0.0
+description: Add a Buy button, an inline Checkout or a Deadline timer. Deadline timers need your shop's own Plandalf host.
+author: Plandalf
+homepage: https://plandalf.com
+license: MIT
+settings:
+  shophost: admin.plandalf.dev
+  defaultmode: live
+  everypage: false
+forms:
+  fields:
+    shophost:
+      type: text
+      label: Shop host
+      placeholder: webflow-review-studio.plandalf.dev
+      required: true
+      maxlength: 253
+      pattern: '(?:[a-zA-Z0-9](?:[a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?\.)+plandalf\.dev'
+      description: Enter a subdomain of plandalf.dev without https:// or a path. Deadline timers need your shop's own host.
+    defaultmode:
+      type: select
+      label: Default mode
+      options:
+        live: Live
+        test: Test
+      description: Add your site's address in Plandalf under Settings > Advanced > Test domains and connect a Stripe test account; without both the checkout is live even when you choose Test.
+    everypage:
+      type: checkbox
+      label: Load on every page
+      checkboxlabel: Load the Plandalf script even on pages without a Plandalf element
